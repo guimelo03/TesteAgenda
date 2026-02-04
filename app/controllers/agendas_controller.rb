@@ -44,6 +44,7 @@ class AgendasController < ApplicationController
       :address,
       :number,
       :complement,
+      :meeting_link,
       :description
     )
   end
