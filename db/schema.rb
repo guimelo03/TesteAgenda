@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_04_153939) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_04_173300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -62,12 +62,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_04_153939) do
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "number"
+    t.string "complement"
     t.index ["user_id"], name: "index_agendas_on_user_id"
   end
 
   create_table "audit_logs", force: :cascade do |t|
-    t.string "auditable_type", null: false
-    t.bigint "auditable_id", null: false
+    t.string "auditable_type"
+    t.bigint "auditable_id"
     t.bigint "user_id", null: false
     t.string "action"
     t.jsonb "audited_changes"
