@@ -1,6 +1,6 @@
 class AgendasController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_agenda, only: %i[show edit update destroy]
+  before_action :set_agendas, only: %i[show edit update destroy]
 
   def index
     @agendas = visible_agendas.order(scheduled_at: :asc)
@@ -42,6 +42,8 @@ class AgendasController < ApplicationController
       :public,
       :cep,
       :address,
+      :number,
+      :complement,
       :description
     )
   end
