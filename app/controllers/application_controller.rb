@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
   before_action :set_current_user
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  layout :layout_by_resource
 
   private
 
@@ -13,5 +14,9 @@ class ApplicationController < ActionController::Base
 
   def user_not_authorized
     raise ActiveRecord::RecordNotFound
+  end
+
+  def layout_by_resource
+    devise_controller? ? "auth" : "application"
   end
 end
