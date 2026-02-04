@@ -1,0 +1,41 @@
+<h1>Nova Agenda</h1>
+
+<%= form_with model: @agenda do |f| %>
+    <div class="mb-3">
+        <%= f.label :title %>
+        <%= f.text_field :title, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+        <%= f.label :scheduled_at, "Data e horário" %>
+        <%= f.datetime_local_field :scheduled_at, class: "form-control" %>
+    </div>
+
+    <div class="form-check mb-3">
+        <%= f.check_box :public, class: "form-check-input" %>
+        <%= f.label :public, "Agenda pública", class: "form-check-label" %>
+    </div>
+
+    <div class="form-check mb-3">
+        <%= f.check_box :remote, class: "form-check-input", id: "remote_checkbox" %>
+        <%= f.label :remote, "Remota", class: "form-check-label" %>
+    </div>
+
+    <div class="mb-3">
+        <%= f.label :description %>
+        <%= f.rich_text_area :description %>
+    </div>
+
+    <div id="address_fields">
+    <div class="mb-3">
+      <%= f.label :cep %>
+      <%= f.text_field :cep, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :address %>
+      <%= f.text_field :address, class: "form-control" %>
+    </div>
+  </div>
+  <%= f.submit "Salvar", class: "btn btn-primary" %>
+<% end %>
