@@ -37,6 +37,11 @@
           </div>
         </div>
 
+        <div id="meeting_link_field" class="col-12">
+          <%= f.label :meeting_link, "Link da reunião", class: "form-label" %>
+          <%= f.url_field :meeting_link, class: "form-control", placeholder: "https://meet.google.com/..." %>
+        </div>
+
         <div id="address_fields" class="col-12">
           <div class="row g-3">
             <div class="col-md-4">
