@@ -2,7 +2,7 @@ class Agenda < ApplicationRecord
   belongs_to :user
   has_rich_text :description
 
-  validates :title, :scheduled_at, :public, presence: true
+  validates :title, :scheduled_at, presence: true
   validates :cep, :address, :number, :complement, presence: true, unless: :remote?
   validates :meeting_link, presence: true, if: :remote?
 
