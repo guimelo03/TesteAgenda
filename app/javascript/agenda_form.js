@@ -9,8 +9,16 @@ document.addEventListener("turbo:load", () => {
 
   if (!remoteCheckbox || !addressFields) return;
 
+  const meetingLinkField = document.getElementById("meeting_link_field");
+
   function toggleAddress() {
-    addressFields.style.display = remoteCheckbox.checked ? "none" : "block"
+    const isRemote = remoteCheckbox.checked;
+
+    addressFields.style.display = isRemote ? "none" : "block";
+    
+    if (meetingLinkField) {
+      meetingLinkField.style.display = isRemote ? "block": "none";
+    }
   }
 
   async function fetchAddressByCep(cepRaw) {
