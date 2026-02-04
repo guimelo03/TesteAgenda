@@ -2,14 +2,15 @@ class Agenda < ApplicationRecord
   belongs_to :user
   has_rich_text :description
 
-  validates :title, :scheduled_at, :remote, :public, presence: true
-  validates :cep, :address, presence: true, unless: :remote?
+  validates :title, :scheduled_at, :public, presence: true
+  validates :cep, :address, :number, :complement, presence: true, unless: :remote?
 
-  has_many :audit_logs, as: :auditable, dependent: :destroy
+
+  has_many :audit_logs, as: :auditable
 
   after_create :audit_create
   after_update :audit_update
-  after_destroy :audit_destroy
+  before_destroy :audit_destroy
 
   def remote?
     remote
@@ -37,11 +38,10 @@ class Agenda < ApplicationRecord
 
   def audit_destroy
     AuditLog.create!(
-      auditable_type: self.class.name,
-      auditable_id: id,
+      auditable: self,
       user: Current.user,
       action: "destroy",
-      audited_changes: {}
+      audited_changes: attributes.except("create_at", "updated_at")
     )
   end
 end
