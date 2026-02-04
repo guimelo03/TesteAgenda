@@ -4,7 +4,7 @@ class Agenda < ApplicationRecord
 
   validates :title, :scheduled_at, :public, presence: true
   validates :cep, :address, :number, :complement, presence: true, unless: :remote?
-
+  validates :meeting_link, presence: true, if: :remote?
 
   has_many :audit_logs, as: :auditable
 
