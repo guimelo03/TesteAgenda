@@ -4,6 +4,7 @@ require_relative '../config/environment'
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 
 require 'rspec/rails'
+require "pundit/matchers"
 
 begin
   ActiveRecord::Migration.maintain_test_schema!
@@ -14,6 +15,8 @@ RSpec.configure do |config|
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')
   ]
+
+  config.include Pundit::Matchers
 
   config.use_transactional_fixtures = true
 
