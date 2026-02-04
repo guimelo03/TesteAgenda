@@ -1,2 +1,5 @@
-<h1>Agendas#edit</h1>
-<p>Find me in app/views/agendas/edit.html.erb</p>
+<%= render "shared/page_header",
+  title: "Editar agenda"
+%>
+
+<%= render "form", agenda: @agenda %>
