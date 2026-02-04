@@ -3,7 +3,7 @@ class AgendasController < ApplicationController
   before_action :set_agendas, only: %i[show edit update destroy]
 
   def index
-    @agendas = visible_agendas.order(scheduled_at: :asc)
+    @agendas = policy_scope(Agenda).order(scheduled_at: :asc)
   end
 
   def show
@@ -11,10 +11,12 @@ class AgendasController < ApplicationController
 
   def new
     @agenda = Agenda.new
+    authorize @agenda, :create?
   end
 
   def create
     @agenda = current_user.agendas.build(agenda_params)
+    authorize @agenda, :create?
 
     if @agenda.save
       redirect_to agendas_path, notice: "Agenda criada com sucesso!"
@@ -54,6 +56,7 @@ class AgendasController < ApplicationController
   end
 
   def set_agendas
-    @agenda = visible_agendas.find(params[:id])
+    @agenda = Agenda.find(params[:id])
+    authorize @agenda, :show?
   end
 end
