@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Agenda App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-light">
+    <main class="min-vh-100 d-flex align-items-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+            <% flash.each do |type, message| %>
+              <% bs_class =
+                case type.to_s
+                when "notice" then "alert-success"
+                when "alert"  then "alert-danger"
+                else "alert-info"
+                end
+              %>
+              <div class="alert <%= bs_class %>"><%= message %></div>
+            <% end %>
+
+            <%= yield %>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
