@@ -1,0 +1,12 @@
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-0"><%= title %></h1>
+        <% if defined?(subtitle) && subtitle.present? %>
+            <div class="text-muted"><%= subtitle %></div>
+        <% end %>
+    </div>
+    
+    <% if defined?(actions) %>
+        <div><%= actions %></div>
+    <% end %>
+</div>

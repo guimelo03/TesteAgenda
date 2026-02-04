@@ -1,2 +1,42 @@
-<h1>Agendas#index</h1>
-<p>Find me in app/views/agendas/index.html.erb</p>
+
+<%= render "shared/page_header",
+    title: "Agendas",
+    subtitle: "Públicas e privadas",
+    actions: link_to("Nova Agenda", new_agenda_path, class: "btn btn-primary")
+%>
+
+<div class="row g-3">
+    <% @agendas.each do |agenda| %>
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h2 class="h5 mb-2"><%= agenda.title %></h2>
+                        <% badge =
+                            if agenda.public?
+                                ["Pública", "bg-success"]
+                            elsif agenda.user_id == current_user.id
+                                ["Privada", "bg-secondary"]
+                            else
+                                ["Privada", "bg-secondary"]
+                            end
+                        %>
+                        <span class="badge <%= badge[1] %>"><%= badge[0] %></span>
+                    </div>
+
+                    <div class="text-muted mb-2">
+                        <%= l(agenda.scheduled_at) %>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="badge <%= agenda.remote? ? "bg-info" : "bg-dark" %>">
+                            <%= agenda.remote? ? "Remota" : "Presencial" %>
+                        </span>
+                    </div>
+
+                    <%= link_to "Ver", agenda_path(agenda), class: "btn btn-outline-primary btn-sm" %>
+                </div>
+            </div>
+        </div>
+    <% end %>
+</div>

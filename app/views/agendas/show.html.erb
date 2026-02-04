@@ -1,2 +1,66 @@
-<h1>Agendas#show</h1>
-<p>Find me in app/views/agendas/show.html.erb</p>
+<%= render "shared/page_header",
+  title: @agenda.title,
+  subtitle: l(@agenda.scheduled_at),
+  actions: (
+    @agenda.user == current_user ?
+      link_to("Editar", edit_agenda_path(@agenda), class: "btn btn-outline-primary") : nil
+  )
+%>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="mb-3">
+      <span class="badge <%= @agenda.public? ? "bg-success" : "bg-secondary" %> me-2">
+        <%= @agenda.public? ? "Pública" : "Privada" %>
+      </span>
+
+      <span class="badge <%= @agenda.remote? ? "bg-info" : "bg-dark" %>">
+        <%= @agenda.remote? ? "Remota" : "Presencial" %>
+      </span>
+    </div>
+
+    <% unless @agenda.remote? %>
+      <p class="mb-1"><strong>CEP:</strong> <%= @agenda.cep %></p>
+      <p><strong>Endereço:</strong> <%= @agenda.address %></p>
+    <% end %>
+
+    <hr>
+
+    <h5>Descrição</h5>
+    <div class="trix-content">
+      <%= @agenda.description.presence || content_tag(:span, "Sem descrição", class: "text-muted") %>
+    </div>
+  </div>
+</div>
+
+<div class="accordion" id="auditAccordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#auditLogs">
+        Histórico de alterações
+      </button>
+    </h2>
+
+    <div id="auditLogs" class="accordion-collapse collapse">
+      <div class="accordion-body">
+        <% @agenda.audit_logs.order(created_at: :desc).each do |log| %>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <strong><%= log.action.upcase %></strong>
+              <small class="text-muted"><%= l(log.created_at) %></small>
+            </div>
+
+            <div class="text-muted mb-1">
+              por <%= log.user.email %>
+            </div>
+
+            <pre class="bg-light p-2 rounded small mb-0">
+              <%= JSON.pretty_generate(log.audited_changes || {}) %>
+            </pre>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
