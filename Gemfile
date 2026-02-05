@@ -30,6 +30,8 @@ gem "solid_cable"
 gem "devise"
 
 gem "pundit"
+gem "will_paginate"
+gem "will_paginate-bootstrap5"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
