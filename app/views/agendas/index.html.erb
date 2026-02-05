@@ -4,7 +4,7 @@
   actions: link_to("Nova agenda", new_agenda_path, class: "btn btn-primary")
 %>
 
-<% if @agendas.any? %>
+<% if @agendas&.any? %>
   <div class="row g-3">
     <% @agendas.each do |agenda| %>
       <div class="col-12 col-md-6 col-lg-4">
@@ -37,6 +37,14 @@
             </div>
           </div>
         </div>
+        <% if @agendas.total_pages > 1 %>
+          <div class="mt-4">
+            <%= will_paginate @agendas,
+                  renderer: BootstrapPaginationRenderer,
+                  previous_label: "Anterior",
+                  next_label: "Próximo" %>
+          </div>
+        <% end %>
       </div>
     <% end %>
   </div>
