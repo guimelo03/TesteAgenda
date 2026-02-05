@@ -1,0 +1,53 @@
+require "rails_helper"
+
+RSpec.describe "Agendas access", type: :request do
+  let(:owner) { create(:user) }
+  let(:other_user) { create(:user) }
+
+  before do
+    Current.user = owner
+  end
+
+  after do
+    Current.user = nil
+  end
+
+  let!(:public_agenda) { create(:agenda, :public, user: owner) }
+  let!(:private_agenda) { create(:agenda, :private, user: owner) }
+
+  it "bloqueia o usuário não autenticado" do
+    get agendas_path
+    expect(response).to have_http_status(:found)
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
+  it "permite usuário autenticado ver index" do
+    sign_in other_user
+    get agendas_path
+    expect(response).to have_http_status(:ok)
+  end
+
+  it "no index, usuário vê agendas públicas e suas agendas privadas" do
+    other_private = create(:agenda, :private, user: other_user)
+
+    sign_in other_user
+    get agendas_path
+
+    body = response.body
+    expect(body).to include(public_agenda.title)
+    expect(body).to include(other_private.title)
+    expect(body).not_to include(private_agenda.title)
+  end
+
+  it "no show, usuário pode ver agenda pública" do
+    sign_in other_user
+    get agendas_path(public_agenda)
+    expect(response).to have_http_status(:ok)
+  end
+
+  it "no show, agenda privada de outro usuário retorna 404" do
+    sign_in other_user
+    get agenda_path(private_agenda)
+    expect(response).to have_http_status(:not_found)
+  end
+end

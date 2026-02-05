@@ -51,7 +51,7 @@ RSpec.describe AgendaPolicy, type: :policy do
 
   describe "Scope" do
     it "retorna públicas + privadas do usuário" do
-      create(:agenda, user: other_user, public: false) # privada de outro
+      create(:agenda, user: other_user, public: false)
 
       resolved = described_class::Scope.new(owner, Agenda.all).resolve
 
