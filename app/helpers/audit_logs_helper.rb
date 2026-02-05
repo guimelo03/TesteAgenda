@@ -37,6 +37,21 @@ module AuditLogsHelper
       end
   end
 
+  def audit_title(log)
+    changes = log.audited_changes || {}
+
+    if log.action == "destroy"
+      changes["title"].presence || "-"
+    else
+      title_change = changes["title"]
+      if title_change.is_a?(Array)
+        title_change[1].presence || title_change[0].presence || "-"
+      else
+        title_change.presence || "-"
+      end
+    end
+  end
+
 
   def format_value(value)
     return "-" if value.blank?
