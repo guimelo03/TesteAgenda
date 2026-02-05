@@ -31,8 +31,16 @@
             <div class="d-flex gap-2">
               <%= link_to "Ver", agenda_path(agenda), class: "btn btn-outline-primary btn-sm" %>
 
-              <% if agenda.user_id == current_user.id %>
+              <% if policy(agenda).update? %>
                 <%= link_to "Editar", edit_agenda_path(agenda), class: "btn btn-outline-secondary btn-sm" %>
+              <% end %>
+
+              <% if policy(agenda).destroy? %>
+                <%= button_to "Excluir", agenda_path(agenda),
+                    method: :delete,
+                    data: { turbo_confirm: "Tem certeza que deseja excluir?" },
+                    class: "btn btn-outline-danger btn-sm"
+                %>
               <% end %>
             </div>
           </div>

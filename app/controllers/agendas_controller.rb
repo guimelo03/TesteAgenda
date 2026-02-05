@@ -1,4 +1,6 @@
 class AgendasController < ApplicationController
+  helper AuditLogsHelper
+
   before_action :authenticate_user!
   before_action :set_agenda, only: %i[show edit update destroy]
 
