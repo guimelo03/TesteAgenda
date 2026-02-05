@@ -1,42 +1,51 @@
-
 <%= render "shared/page_header",
-    title: "Agendas",
-    subtitle: "Públicas e privadas",
-    actions: link_to("Nova Agenda", new_agenda_path, class: "btn btn-primary")
+  title: "Agendas",
+  subtitle: "Públicas e suas privadas",
+  actions: link_to("Nova agenda", new_agenda_path, class: "btn btn-primary")
 %>
 
-<div class="row g-3">
+<% if @agendas.any? %>
+  <div class="row g-3">
     <% @agendas.each do |agenda| %>
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <h2 class="h5 mb-2"><%= agenda.title %></h2>
-                        <% badge =
-                            if agenda.public?
-                                ["Pública", "bg-success"]
-                            elsif agenda.user_id == current_user.id
-                                ["Privada", "bg-secondary"]
-                            else
-                                ["Privada", "bg-secondary"]
-                            end
-                        %>
-                        <span class="badge <%= badge[1] %>"><%= badge[0] %></span>
-                    </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h2 class="h5 mb-2"><%= agenda.title %></h2>
 
-                    <div class="text-muted mb-2">
-                        <%= l(agenda.scheduled_at) %>
-                    </div>
-
-                    <div class="mb-3">
-                        <span class="badge <%= agenda.remote? ? "bg-info" : "bg-dark" %>">
-                            <%= agenda.remote? ? "Remota" : "Presencial" %>
-                        </span>
-                    </div>
-
-                    <%= link_to "Ver", agenda_path(agenda), class: "btn btn-outline-primary btn-sm" %>
-                </div>
+              <span class="badge <%= agenda.public? ? "bg-success" : "bg-secondary" %>">
+                <%= agenda.public? ? "Pública" : "Privada" %>
+              </span>
             </div>
+
+            <div class="text-muted mb-2">
+              <%= l(agenda.scheduled_at) %>
+            </div>
+
+            <div class="mb-3">
+              <span class="badge <%= agenda.remote? ? "bg-info" : "bg-dark" %>">
+                <%= agenda.remote? ? "Remota" : "Presencial" %>
+              </span>
+            </div>
+
+            <div class="d-flex gap-2">
+              <%= link_to "Ver", agenda_path(agenda), class: "btn btn-outline-primary btn-sm" %>
+
+              <% if agenda.user_id == current_user.id %>
+                <%= link_to "Editar", edit_agenda_path(agenda), class: "btn btn-outline-secondary btn-sm" %>
+              <% end %>
+            </div>
+          </div>
         </div>
+      </div>
     <% end %>
-</div>
+  </div>
+<% else %>
+  <div class="card shadow-sm">
+    <div class="card-body text-center p-5">
+      <h2 class="h5 mb-2">Nenhuma agenda por aqui</h2>
+      <p class="text-muted mb-4">Crie sua primeira agenda para começar.</p>
+      <%= link_to "Criar agenda", new_agenda_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
