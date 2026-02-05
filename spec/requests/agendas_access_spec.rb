@@ -16,14 +16,14 @@ RSpec.describe "Agendas access", type: :request do
   let!(:private_agenda) { create(:agenda, :private, user: owner, title: "Privada do owner") }
 
   it "bloqueia o usuário não autenticado" do
-    get agendas_path
+    get agendas_path(page: 1)
     expect(response).to have_http_status(:found)
     expect(response).to redirect_to(new_user_session_path)
   end
 
   it "permite usuário autenticado ver index" do
     sign_in other_user
-    get agendas_path
+    get agendas_path(page: 1)
     expect(response).to have_http_status(:ok)
   end
 
@@ -31,7 +31,7 @@ RSpec.describe "Agendas access", type: :request do
     other_private = create(:agenda, :private, user: other_user, title: "Privada do other")
 
     sign_in other_user
-    get agendas_path
+    get agendas_path(page: 1)
 
     body = response.body
     expect(body).to include("Pública do owner")
@@ -41,7 +41,7 @@ RSpec.describe "Agendas access", type: :request do
 
   it "no show, usuário pode ver agenda pública" do
     sign_in other_user
-    get agendas_path(public_agenda)
+    get agenda_path(public_agenda)
     expect(response).to have_http_status(:ok)
   end
 
