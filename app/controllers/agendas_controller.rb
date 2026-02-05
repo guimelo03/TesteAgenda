@@ -32,10 +32,19 @@ class AgendasController < ApplicationController
 
   def update
     authorize @agenda, :update?
+
+    if @agenda.update(agenda_params)
+      redirect_to agenda_path(@agenda), notice: "Agenda atualizada com sucesso!"
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
     authorize @agenda, :destroy?
+
+    @agenda.destroy!
+    redirect_to agendas_path, notice: "Agenda removida com sucesso!"
   end
 
   private
