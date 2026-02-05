@@ -18,6 +18,8 @@ RSpec.configure do |config|
 
   config.include Pundit::Matchers
 
+  config.include Devise::Test::IntegrationHelpers, type: :request
+
   config.use_transactional_fixtures = true
 
   config.filter_rails_from_backtrace!
