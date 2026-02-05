@@ -1,12 +1,14 @@
 Rails.application.routes.draw do
-  get "agendas/index"
-  get "agendas/show"
-  get "agendas/new"
-  get "agendas/create"
-  get "agendas/edit"
-  get "agendas/update"
-  get "agendas/destroy"
   devise_for :users
+
+  authenticated :user do
+    root to: "agendas#index", as: :authenticated_root
+  end
+
+  unauthenticated do
+    root to: "devise/sessions#new", as: :unauthenticated_root
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :agendas
