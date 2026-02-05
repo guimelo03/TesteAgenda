@@ -7,6 +7,14 @@ FactoryBot.define do
     remote { true }
     meeting_link { "https://meet.google.com/abc-defg-hij" }
 
+    trait :public do
+      public { true }
+    end
+
+    trait :private do
+      public { false }
+    end
+
     trait :in_person do
       remote { false }
       meeting_link { nil }
