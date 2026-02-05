@@ -19,6 +19,8 @@ RSpec.describe AgendaPolicy, type: :policy do
   let(:owner) { create(:user) }
   let(:other_user) { create(:user) }
 
+  let(:admin) { create(:user, admin: true) }
+
   let(:public_agenda)  { create(:agenda, user: owner, public: true) }
   let(:private_agenda) { create(:agenda, user: owner, public: false) }
 
@@ -37,6 +39,10 @@ RSpec.describe AgendaPolicy, type: :policy do
       policy = described_class.new(other_user, private_agenda)
       expect(policy.show?).to eq(false)
     end
+
+    it "admin pode ver agendas privads de outros usuários" do
+      expect(described_class.new(admin, private_agenda).show?).to eq(true)
+    end
   end
 
   describe "#update? e #destroy?" do
@@ -46,6 +52,10 @@ RSpec.describe AgendaPolicy, type: :policy do
 
       expect(described_class.new(owner, private_agenda).destroy?).to eq(true)
       expect(described_class.new(other_user, private_agenda).destroy?).to eq(false)
+    end
+
+    it "admin pode atualizar agendas de outros usuários" do
+      expect(described_class.new(admin, private_agenda).update?).to eq(true)
     end
   end
 

@@ -12,8 +12,8 @@ RSpec.describe "Agendas access", type: :request do
     Current.user = nil
   end
 
-  let!(:public_agenda) { create(:agenda, :public, user: owner) }
-  let!(:private_agenda) { create(:agenda, :private, user: owner) }
+  let!(:public_agenda) { create(:agenda, :public, user: owner, title: "Pública do owner") }
+  let!(:private_agenda) { create(:agenda, :private, user: owner, title: "Privada do owner") }
 
   it "bloqueia o usuário não autenticado" do
     get agendas_path
@@ -28,15 +28,15 @@ RSpec.describe "Agendas access", type: :request do
   end
 
   it "no index, usuário vê agendas públicas e suas agendas privadas" do
-    other_private = create(:agenda, :private, user: other_user)
+    other_private = create(:agenda, :private, user: other_user, title: "Privada do other")
 
     sign_in other_user
     get agendas_path
 
     body = response.body
-    expect(body).to include(public_agenda.title)
-    expect(body).to include(other_private.title)
-    expect(body).not_to include(private_agenda.title)
+    expect(body).to include("Pública do owner")
+    expect(body).to include("Privada do other")
+    expect(body).not_to include("Privada do owner")
   end
 
   it "no show, usuário pode ver agenda pública" do
@@ -49,5 +49,13 @@ RSpec.describe "Agendas access", type: :request do
     sign_in other_user
     get agenda_path(private_agenda)
     expect(response).to have_http_status(:not_found)
+  end
+
+  it "admin consegue acessar agenda privada de outro usuário" do
+    admin = create(:user, admin: true)
+    sign_in admin
+
+    get agenda_path(private_agenda)
+    expect(response).to have_http_status(:ok)
   end
 end
