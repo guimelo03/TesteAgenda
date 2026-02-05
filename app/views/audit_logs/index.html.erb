@@ -1,0 +1,39 @@
+<%= render "shared/page_header",
+  title: "Auditoria",
+  subtitle: "Inclui registros removidos",
+  actions: nil %>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Data</th>
+          <th>Ação</th>
+          <th>Título</th>
+          <th>Usuário</th>
+          <th>Entidade</th>
+          <th>ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @audit_logs.each do |log| %>
+          <tr>
+            <td class="text-muted small"><%= l(log.created_at, format: :short) %></td>
+            <td><%= audit_badge(log.action) %></td>
+            <td><%= audit_title(log) %></td>
+            <td><%= log.user.email %></td>
+            <td><%= log.auditable_type || "—" %></td>
+            <td><%= log.auditable_id || "—" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<% if @audit_logs.total_pages > 1 %>
+  <div class="mt-4">
+    <%= will_paginate @audit_logs, renderer: BootstrapPaginationRenderer %>
+  </div>
+<% end %>
