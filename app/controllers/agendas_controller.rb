@@ -1,12 +1,13 @@
 class AgendasController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_agendas, only: %i[show edit update destroy]
+  before_action :set_agenda, only: %i[show edit update destroy]
 
   def index
     @agendas = policy_scope(Agenda).order(scheduled_at: :asc)
   end
 
   def show
+    authorize @agenda, :show?
   end
 
   def new
@@ -26,12 +27,15 @@ class AgendasController < ApplicationController
   end
 
   def edit
+    authorize @agenda, :update?
   end
 
   def update
+    authorize @agenda, :update?
   end
 
   def destroy
+    authorize @agenda, :destroy?
   end
 
   private
@@ -55,8 +59,7 @@ class AgendasController < ApplicationController
     Agenda.where(public: true).or(Agenda.where(user: current_user))
   end
 
-  def set_agendas
+  def set_agenda
     @agenda = Agenda.find(params[:id])
-    authorize @agenda, :show?
   end
 end
