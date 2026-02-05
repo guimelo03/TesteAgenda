@@ -9,6 +9,8 @@ Rails.application.routes.draw do
     root to: "devise/sessions#new", as: :unauthenticated_root
   end
 
+  resources :audit_logs, only: [ :index ]
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :agendas
