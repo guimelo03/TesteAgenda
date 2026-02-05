@@ -6,4 +6,8 @@ class User < ApplicationRecord
 
   has_many :agendas, dependent: :destroy
   has_many :audit_logs, dependent: :nullify
+
+  def admin?
+    admin
+  end
 end
