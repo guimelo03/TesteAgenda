@@ -3,7 +3,9 @@ class AgendasController < ApplicationController
   before_action :set_agenda, only: %i[show edit update destroy]
 
   def index
-    @agendas = policy_scope(Agenda).order(scheduled_at: :asc)
+    @agendas = policy_scope(Agenda)
+    .order(scheduled_at: :asc)
+    .paginate(page: params[:page], per_page: 9)
   end
 
   def show
