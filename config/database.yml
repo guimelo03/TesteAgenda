@@ -2,15 +2,17 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV["DATABASE_URL"] %>
 
 development:
   <<: *default
   database: agenda_app_development
-  username: guimelo03
+  username: <%= ENV.fetch("DB_USERNAME", "guimelo03") %>
 
 test:
   <<: *default
   database: agenda_app_test
+  username: <%= ENV.fetch("DB_USERNAME", "guimelo03") %>
 
 production:
   primary: &primary_production
