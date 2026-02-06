@@ -1,0 +1,42 @@
+pt-BR:
+  devise:
+    confirmations:
+      confirmed: "Sua conta foi confirmada com sucesso."
+      send_instructions: "Você receberá um e-mail para confirmar sua conta."
+      send_paranoid_instructions: "Se seu e-mail existir em nossa base, você receberá instruções para confirmação"
+    failure:
+      already_authenticated: "Você já está autenticado"
+      inactive: "Sua conta ainda não foi ativada"
+      invalid: "E-mail ou senha inválidos."
+      locked: "Sua conta está bloqueada."
+      last_attempt: "Você tem mais uma tentativa antes de sua conta ser bloqueada."
+      not_found_in_database: "E-mail ou senha inválidos."
+      timeout: "Sua sessão expirou. Faça login novamente"
+      unauthenticated: "Você precisa entrar ou se cadastrar antes de continuar."
+    mailer:
+      confirmation_instructions:
+        subject: "Confirmação de conta"
+      reset_password_instructions:
+        subject: "Redefinição de senha"
+      unlock_instructions:
+        subject: "Desbloqueio de conta"
+    passwords:
+      no_token: "Você só pode acessar esta página através do link enviado por e-mail."
+      send_instructions: "Você receberá um e-mail com instruções para redefinir sua senha."
+      send_paranoid_instructions: "Se seu e-mail existir, você receberá instruções para redefinir sua senha."
+      updated: "Sua senha foi alterada com sucesso."
+      updated_not_active: "Sua senha foi alterada com sucesso."
+    registrations:
+      destroyed: "Sua conta foi cancelada com sucesso."
+      signed_up: "Bem vindo! Sua conta foi criada com sucesso."
+      signed_up_but_inactive: "Sua conta foi criada, mas ainda não está ativa."
+      signed_up_but_locked: "Sua conta foi criada, mas está bloqueada."
+      signed_up_but_unconfirmed: "Você recebeu um e-mail para confirmar sua rota"
+      update_needs_confirmation: "Você atualizou sua conta, mas precisamos verificar seu e-mail"
+      updated: "Sua conta foi atualizada com sucesso."
+    sessions:
+      signed_in: "Login realizado com sucesso."
+      signed_out: "Logout realizado com sucesso."
+    unlocks:
+      send_instructions: "Você receberá um e-mail com instruções para desbloquear sua conta."
+      unlocked: "Sua conta foi desbloqueada com sucesso."
