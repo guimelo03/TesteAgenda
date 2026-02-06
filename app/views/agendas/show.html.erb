@@ -26,10 +26,14 @@
     </div>
 
     <% if @agenda.remote? %>
-      <p class="mb-0">
-        <strong>Link da reunião:</strong>
-        <%= link_to @agenda.meeting_link, @agenda.meeting_link, target: "_blank", rel: "noopener" %>
-      </p>
+      <% if @agenda.meeting_link.present? %>
+        <%= link_to sanitize(agenda.meeting_link),
+                    sanitize(agenda.meeting_link),
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    class: "btn btn-outline-primary btn-sm"
+        %>
+      <%end%>
     <% else %>
       <p class="mb-1"><strong>CEP:</strong> <%= @agenda.cep %></p>
       <p class="mb-1"><strong>Endereço:</strong> <%= @agenda.address %></p>

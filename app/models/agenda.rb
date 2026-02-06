@@ -4,7 +4,11 @@ class Agenda < ApplicationRecord
 
   validates :title, :scheduled_at, presence: true
   validates :cep, :address, :number, :complement, presence: true, unless: :remote?
-  validates :meeting_link, presence: true, if: :remote?
+  validates :meeting_link, format: {
+    with: /\Ahttps?:\/\//,
+    message: "deve começar com http:// ou https://"
+  },
+  allow_blank: true
 
   has_many :audit_logs, as: :auditable
 
