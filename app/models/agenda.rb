@@ -19,7 +19,7 @@ class Agenda < ApplicationRecord
   def meeting_link_url
     return nil if meeting_link.blank?
     uri = URI.parse(meeting_link)
-    return nil unless uri.is_a?(URI::HTTP) && uri.host.present?
+    return nil unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) && uri.host.present?
     meeting_link
   end
 
@@ -36,7 +36,7 @@ class Agenda < ApplicationRecord
     uri = parsed_meeting_link
     return if uri.nil?
 
-    unless uri.is_a?(URI::HTTP) && uri.host.present?
+    unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) && uri.host.present?
       errors.add(:meeting_link, "deve ser uma URL válida (http/https)")
     end
   end

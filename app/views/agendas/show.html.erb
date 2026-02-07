@@ -25,8 +25,12 @@
     </div>
 
     <% if @agenda.remote? %>
-      <% if (url = @agenda.meeting_link_url) %>
-        <%= link_to url, url, target: "_blank", rel: "noopener noreferrer", class: "btn btn-outline-primary btn-sm" %>
+      <% if (url = agenda_meeting_link(@agenda)) %>
+        <%= link_to "Abrir reunião",
+                    url,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    class: "btn btn-outline-primary btn-sm" %>
       <% else %>
         <span class="text-muted">Link inválido</span>
       <% end %>
