@@ -4,11 +4,7 @@ class Agenda < ApplicationRecord
 
   validates :title, :scheduled_at, presence: true
   validates :cep, :address, :number, :complement, presence: true, unless: :remote?
-  validates :meeting_link, format: {
-    with: /\Ahttps?:\/\//,
-    message: "deve começar com http:// ou https://"
-  },
-  allow_blank: true
+  validate :meeting_link_must_be_http_url
 
   has_many :audit_logs, as: :auditable
 
@@ -20,7 +16,30 @@ class Agenda < ApplicationRecord
     remote
   end
 
+  def meeting_link_url
+    return nil if meeting_link.blank?
+    uri = URI.parse(meeting_link)
+    return nil unless uri.is_a?(URI::HTTP) && uri.host.present?
+    meeting_link
+  end
+
   private
+
+  def parsed_meeting_link
+    return nil if meeting_link.blank?
+    URI.parse(meeting_link)
+  rescue URI::InvalidURIError
+    nil
+  end
+
+  def meeting_link_must_be_http_url
+    uri = parsed_meeting_link
+    return if uri.nil?
+
+    unless uri.is_a?(URI::HTTP) && uri.host.present?
+      errors.add(:meeting_link, "deve ser uma URL válida (http/https)")
+    end
+  end
 
   def audit_create
     AuditLog.create!(
