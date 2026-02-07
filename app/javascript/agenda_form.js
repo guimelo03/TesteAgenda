@@ -1,6 +1,4 @@
 document.addEventListener("turbo:load", () => {
-  console.log("agenda_form carregou na página");
-
   const remoteCheckbox = document.getElementById("remote_checkbox");
   const addressFields = document.getElementById("address_fields");
 

@@ -32,7 +32,7 @@
     margin-top: 8px;
 }
 
-.btn-light:hover {
+.btn-soft:hover {
     background-color: #f1f3f5;
 }
 
@@ -46,10 +46,54 @@
 }
 
 .lift-sm {
-    transition: transform 0.15s ease, box-shadow 0.15 ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .lift-sm:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1rem fgba(0, 0, 0, 0.06);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.06);
+}
+
+.btn.btn-soft-gray {
+  --bs-btn-bg: #f8f9fa;
+  --bs-btn-border-color: #dee2e6;
+  --bs-btn-color: #495057;
+
+  --bs-btn-hover-bg: #eef1f4;
+  --bs-btn-hover-border-color: #ced4da;
+  --bs-btn-hover-color: #212529;
+
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+}
+
+.btn-soft-danger-muted {
+  background-color: #f8f9fa;          /* cinza claro */
+  border: 1px solid #dee2e6;
+  color: #6c757d;
+
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.2s ease,
+              transform 0.2s ease;
+}
+
+.btn-soft-danger-muted:hover {
+  background-color: #fee2e2;           /* vermelho claro */
+  border-color: #fca5a5;
+  color: #b91c1c;
+
+  box-shadow: 0 0.4rem 0.8rem rgba(185, 28, 28, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn.btn-soft-gray:hover,
+.btn.btn-soft-danger:hover {
+  box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }

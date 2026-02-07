@@ -2,17 +2,16 @@
   title: @agenda.title,
   subtitle: l(@agenda.scheduled_at),
   actions: (
-    if @agenda.user_id == current_user.id
-      safe_join([
-        link_to("Editar", edit_agenda_path(@agenda), class: "btn btn-outline-primary me-2"),
-        button_to("Excluir", agenda_path(@agenda),
-          method: :delete,
-          data: { turbo_confirm: "Tem certeza que deseja excluir esta agenda?" },
-          class: "btn btn-outline-danger")
-      ])
+    if policy(@agenda).update?
+      link_to(
+        "Editar",
+        edit_agenda_path(@agenda),
+        class: "btn btn-soft-gray"
+      )
     end
   )
 %>
+
 <div class="card shadow-sm mb-4">
   <div class="card-body">
     <div class="mb-3">
