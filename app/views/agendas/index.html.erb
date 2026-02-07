@@ -8,44 +8,45 @@
   <div class="row g-3">
     <% @agendas.each do |agenda| %>
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm rounded-4">
           <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <h2 class="h5 mb-2"><%= agenda.title %></h2>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge <%= agenda.remote? ? "bg-primary bg-opacity-75" : "bg-dark" %>">
+                <%= agenda.remote? ? "Remota" : "Presencial" %>
+              </span>
 
-              <span class="badge <%= agenda.public? ? "bg-success" : "bg-secondary" %>">
-                <%= agenda.public? ? "Pública" : "Privada" %>
+              <span class="text-muted small d-flex align-items-center gap-1">
+                <% if agenda.public? %>
+                  <i class="bi bi-eye"></i>
+                  Pública
+                <% else %>
+                  <i class="bi bi-lock-fill"></i>
+                  Privada
+                <% end %>
               </span>
             </div>
+
+            <h5 class="card-title mb-2">
+              <%= agenda.title %>
+            </h5>
 
             <div class="text-muted mb-2">
               <%= l(agenda.scheduled_at) %>
             </div>
 
-            <div class="mb-3">
-              <span class="badge <%= agenda.remote? ? "bg-info" : "bg-dark" %>">
-                <%= agenda.remote? ? "Remota" : "Presencial" %>
-              </span>
-            </div>
-
-            <div class="d-flex gap-2">
-              <%= link_to "Ver", agenda_path(agenda), class: "btn btn-outline-primary btn-sm" %>
+            <div class="d-flex gap-2 mt-3">
+              <%= link_to "Mostrar detalhes",
+                  agenda_path(agenda),
+                  class: "btn btn-light border text-muted flex-fill rounded-pill" %>
 
               <% if policy(agenda).update? %>
-                <%= link_to "Editar", edit_agenda_path(agenda), class: "btn btn-outline-secondary btn-sm" %>
-              <% end %>
-
-              <% if policy(agenda).destroy? %>
-                <%= button_to "Excluir", agenda_path(agenda),
-                    method: :delete,
-                    data: { turbo_confirm: "Tem certeza que deseja excluir?" },
-                    class: "btn btn-outline-danger btn-sm"
-                %>
+                <%= link_to "Editar",
+                    edit_agenda_path(agenda),
+                    class: "btn btn-light border text-muted flex-fill rounded-pill" %>
               <% end %>
             </div>
           </div>
         </div>
-        
       </div>
     <% end %>
   </div>
