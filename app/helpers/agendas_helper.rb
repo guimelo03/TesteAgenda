@@ -3,7 +3,7 @@ module AgendasHelper
     url = agenda.meeting_link_url
     return nil if url.blank?
 
-    uri. URI.parse(url)
+    uri = URI.parse(url)
     nil unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
 
     uri.to_s
