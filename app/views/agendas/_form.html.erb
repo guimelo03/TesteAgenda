@@ -29,20 +29,20 @@
           <%= f.datetime_local_field :scheduled_at, class: "form-control" %>
         </div>
 
-        <div class="col-md-3 d-flex align-items-end">
-          <div class="form-check">
-            <%= f.check_box :public, class: "form-check-input" %>
-            <%= f.label :public, "Pública", class: "form-check-label" %>
+        <div class="col-md-6 d-flex align-items-end">
+          <div class="d-flex gap-3">
+            <div class="form-check">
+              <%= f.check_box :public, class: "form-check-input" %>
+              <%= f.label :public, "Pública", class: "form-check_label" %>
+            </div>
+
+            <div class="form-check">
+              <%= f.check_box :remote, class: "form-check-input", id: "remote_checkbox" %>
+              <%= f.label :remote, "Remota", class: "form-check-label" %>
+            </div>
           </div>
         </div>
-
-        <div class="col-md-3 d-flex align-items-end">
-          <div class="form-check">
-            <%= f.check_box :remote, class: "form-check-input", id: "remote_checkbox" %>
-            <%= f.label :remote, "Remota", class: "form-check-label" %>
-          </div>
-        </div>
-
+        
         <div id="meeting_link_field" class="col-12">
           <%= f.label :meeting_link, "Link da reunião", class: "form-label" %>
           <%= f.url_field :meeting_link,
