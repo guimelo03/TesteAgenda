@@ -27,8 +27,8 @@
 
     <% if @agenda.remote? %>
       <% if @agenda.meeting_link.present? %>
-        <%= link_to sanitize(agenda.meeting_link),
-                    sanitize(agenda.meeting_link),
+        <%= link_to sanitize(@agenda.meeting_link),
+                    sanitize(@agenda.meeting_link),
                     target: "_blank",
                     rel: "noopener noreferrer",
                     class: "btn btn-outline-primary btn-sm"
