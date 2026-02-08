@@ -42,6 +42,25 @@
             </div>
           </div>
         </div>
+
+        <div class="col-12">
+          <%= f.label :invited_user_ids, "Convidar usuários", class: "form-label" %>
+
+          <%= f.collection_select :invited_user_ids,
+              @invite_users,
+              :id,
+              :email,
+              { selected: agenda.invited_user_ids },
+              {
+                multiple: true,
+                class: "form-select",
+                size: 5
+              } %>
+
+          <div class="form-text">
+            Segure Ctrl (Windows/Linux) ou Cmd (Mac) para selecionar mais de um.
+          </div>
+        </div>
         
         <div id="meeting_link_field" class="col-12">
           <%= f.label :meeting_link, "Link da reunião", class: "form-label" %>
