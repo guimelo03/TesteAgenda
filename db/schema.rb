@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_05_190032) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_08_165407) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,6 +50,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_05_190032) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "agenda_invites", force: :cascade do |t|
+    t.bigint "agenda_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "invited_by_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["agenda_id", "user_id"], name: "index_agenda_invites_on_agenda_id_and_user_id", unique: true
+    t.index ["agenda_id"], name: "index_agenda_invites_on_agenda_id"
+    t.index ["invited_by_id"], name: "index_agenda_invites_on_invited_by_id"
+    t.index ["user_id"], name: "index_agenda_invites_on_user_id"
   end
 
   create_table "agendas", force: :cascade do |t|
@@ -95,6 +107,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_05_190032) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "agenda_invites", "agendas"
+  add_foreign_key "agenda_invites", "users"
+  add_foreign_key "agenda_invites", "users", column: "invited_by_id"
   add_foreign_key "agendas", "users"
   add_foreign_key "audit_logs", "users"
 end
