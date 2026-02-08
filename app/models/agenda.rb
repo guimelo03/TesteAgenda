@@ -7,6 +7,8 @@ class Agenda < ApplicationRecord
   validate :meeting_link_must_be_http_url
 
   has_many :audit_logs, as: :auditable
+  has_many :agenda_invites, dependent: :destroy
+  has_many :invited_users, through: :agenda_invites, source: :user
 
   after_create :audit_create
   after_update :audit_update

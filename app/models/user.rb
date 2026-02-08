@@ -6,6 +6,8 @@ class User < ApplicationRecord
 
   has_many :agendas, dependent: :destroy
   has_many :audit_logs, dependent: :nullify
+  has_many :agenda_invites, dependent: :destroy
+  has_many :invited_agendas, through: :agenda_invites, source: :agenda
 
   def admin?
     admin
