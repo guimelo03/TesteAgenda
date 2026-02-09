@@ -44,17 +44,23 @@
         </div>
 
         <div class="col-12">
+          <% if agenda.persisted? && agenda.invited_users.any? %>
+            <div class="mb-2 text-muted small">
+              Já convidados: <%= agenda.invited_users.order(:email).pluck(:email).join(", ") %>
+            </div>
+          <% end %>
+
           <%= f.label :invited_user_ids, "Convidar usuários", class: "form-label" %>
 
           <%= f.collection_select :invited_user_ids,
               @invite_users,
               :id,
               :email,
-              { selected: agenda.invited_user_ids },
+              {},
               {
                 multiple: true,
-                class: "form-select",
-                size: 5
+                class: "form-select invite-select",
+                size: 6
               } %>
 
           <div class="form-text">

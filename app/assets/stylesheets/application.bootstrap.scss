@@ -97,3 +97,9 @@
   transform: translateY(-1px);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
+
+.invite-select option:checked {
+    background-color: #e7f1ff;
+    color: #0b5ed7;
+    font-weight: 600;
+}
